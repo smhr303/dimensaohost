@@ -71,9 +71,9 @@ self.onmessage = async (event) => {
     const width = Number(data.width);
     const height = Number(data.height);
 
-    if (!width || !height || width * height > 500000) {
-      throw new Error("Dimensões não permitidas para o processamento com IA.");
-    }
+    if (!width || !height) {
+  throw new Error("Dimensões inválidas para o processamento com IA.");
+}
 
     sendStatus("Carregando o modelo de IA...");
     const session = await createSession();
