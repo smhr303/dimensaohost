@@ -937,6 +937,114 @@ line-height: 25px;
 /* Remover recomendações antigas */
 #related-posts {
   display: none !important;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* DIMENSAO DELAS - PAGINACAO */
+
+#blog-pager.dd-pagination {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin: 35px 0 20px !important;
+  padding: 15px 5px !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+#blog-pager.dd-pagination a,
+#blog-pager.dd-pagination span.dd-page {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: #7543b5;
+  color: #fff !important;
+  font: 600 12px Arial, sans-serif;
+  text-decoration: none !important;
+  transition: all .25s ease;
+}
+
+#blog-pager.dd-pagination a:hover {
+  background: #542b8d;
+  transform: translateY(-2px);
+}
+
+
+#blog-pager.dd-pagination .dd-current {
+  display: inline-flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  min-width: 36px !important;
+  width: 36px !important;
+  height: 36px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  border-radius: 8px !important;
+  background: #3f216b !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  box-shadow: 0 0 0 2px rgba(117,67,181,.25);
+  cursor: default;
+}
+
+
+#blog-pager.dd-pagination .dd-ellipsis {
+  color: #7543b5;
+  font-weight: bold;
+  padding: 0 3px;
+}
+
+@media(max-width:480px) {
+  #blog-pager.dd-pagination {
+    gap: 5px;
+  }
+
+  #blog-pager.dd-pagination a,
+  #blog-pager.dd-pagination span.dd-page {
+    min-width: 32px;
+    height: 34px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }]]></b:skin>
     
 <b:if cond='data:blog.pageType == &quot;index&quot;'>
@@ -3598,6 +3706,227 @@ if (!imagemPrincipal) return;
 })();
 //]]>
 </script>  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+<script>
+//<![CDATA[
+(function () {
+  'use strict';
+
+  // =====================================
+  // DIMENSAO DELAS - PAGINACAO MANUAL
+  // =====================================
+
+  var paginas = [
+    {
+      numero: 1,
+      url: 'https://dimensaodelas.blogspot.com/'
+    },
+    {
+      numero: 2,
+      url: 'https://dimensaodelas.blogspot.com/search?updated-max=2026-12-07T13:16:00-03:00&max-results=24'
+    },
+    {
+      numero: 3,
+      url: 'https://dimensaodelas.blogspot.com/search?updated-max=2026-12-04T15:17:00-03:00&max-results=24&start=19&by-date=false'
+    },
+    {
+      numero: 4,
+      url: 'https://dimensaodelas.blogspot.com/search?updated-max=2026-12-01T16:42:00-03:00&max-results=24&start=37&by-date=false'
+    },
+    {
+      numero: 5,
+      url: 'https://dimensaodelas.blogspot.com/search?updated-max=2026-11-26T11:46:00-03:00&max-results=24&start=55&by-date=false'
+    },
+    {
+      numero: 6,
+      url: 'https://dimensaodelas.blogspot.com/search?updated-max=2026-11-24T14:58:00-03:00&max-results=24&start=68&by-date=false'
+    },
+    {
+      numero: 7,
+      url: 'https://dimensaodelas.blogspot.com/search?updated-max=2026-11-22T16:56:00-03:00&max-results=24&start=82&by-date=false'
+    },
+    {
+      numero: 8,
+      url: 'https://dimensaodelas.blogspot.com/search?updated-max=2026-11-15T13:56:00-03:00&max-results=24&start=101&by-date=false'
+    },
+    {
+      numero: 9,
+      url: 'https://dimensaodelas.blogspot.com/search?updated-max=2026-11-09T15:39:00-03:00&max-results=24&start=125&by-date=false'
+    },
+    {
+      numero: 10,
+      url: 'https://dimensaodelas.blogspot.com/search?updated-max=2026-10-24T16:47:00-03:00&max-results=24&start=145&by-date=false'
+    }
+  ];
+
+  // =====================================
+  // IDENTIFICAR PAGINA ATUAL
+  // =====================================
+
+  function normalizar(endereco) {
+    var url = new URL(endereco, location.origin);
+
+    var parametros = Array.from(url.searchParams.entries())
+      .sort(function (a, b) {
+        return a[0].localeCompare(b[0]) ||
+               a[1].localeCompare(b[1]);
+      });
+
+    return url.origin + url.pathname + '?' +
+      new URLSearchParams(parametros).toString();
+  }
+
+  var enderecoAtual = normalizar(location.href);
+
+  var paginaAtual = paginas.find(function (pagina) {
+    return normalizar(pagina.url) === enderecoAtual;
+  });
+
+  if (!paginaAtual) return;
+
+  // =====================================
+  // CRIAR ELEMENTOS
+  // =====================================
+
+  function criarLink(texto, destino, selecionado) {
+    var elemento = document.createElement(
+      selecionado ? 'span' : 'a'
+    );
+
+    elemento.className = 'dd-page';
+    elemento.textContent = texto;
+
+    if (selecionado) {
+      elemento.classList.add('dd-current');
+      elemento.setAttribute('aria-current', 'page');
+    } else {
+      elemento.href = destino;
+    }
+
+    return elemento;
+  }
+
+  function montarPaginacao(pager) {
+    var fragmento = document.createDocumentFragment();
+
+    var atual = paginaAtual.numero;
+    var total = paginas.length;
+
+    // INICIO
+    fragmento.appendChild(
+      criarLink('INÍCIO', paginas[0].url, false)
+    );
+
+    // VOLTAR
+    if (atual > 1) {
+      fragmento.appendChild(
+        criarLink(
+          'VOLTAR',
+          paginas[atual - 2].url,
+          false
+        )
+      );
+    }
+
+    // NUMEROS VISIVEIS
+    var numeros = new Set([1, 2, 3, total]);
+
+    for (
+      var i = atual - 1;
+      i <= atual + 1;
+      i++
+    ) {
+      if (i >= 1 && i <= total) {
+        numeros.add(i);
+      }
+    }
+
+    var lista = Array.from(numeros).sort(function (a, b) {
+      return a - b;
+    });
+
+    var anterior = 0;
+
+    lista.forEach(function (numero) {
+
+      if (numero - anterior > 1) {
+        var reticencias = document.createElement('span');
+
+        reticencias.className = 'dd-ellipsis';
+        reticencias.textContent = '...';
+
+        fragmento.appendChild(reticencias);
+      }
+
+      var destino = paginas[numero - 1].url;
+
+      fragmento.appendChild(
+        criarLink(
+          numero,
+          destino,
+          numero === atual
+        )
+      );
+
+      anterior = numero;
+    });
+
+    // AVANCAR
+    if (atual < total) {
+      fragmento.appendChild(
+        criarLink(
+          'AVANÇAR',
+          paginas[atual].url,
+          false
+        )
+      );
+    }
+
+    pager.innerHTML = '';
+    pager.appendChild(fragmento);
+    pager.classList.add('dd-pagination');
+  }
+
+  // =====================================
+  // APLICAR NOS PAGERS DO TEMA
+  // =====================================
+
+  var pagers = document.querySelectorAll('#blog-pager');
+
+  pagers.forEach(function (pager) {
+    montarPaginacao(pager);
+  });
+
+})();
+//]]>
+</script>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   
 </body>
 </html>
